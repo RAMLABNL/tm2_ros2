@@ -55,7 +55,7 @@ std::string TmCommand::set_joint_pos_PTP(const std::vector<double> &angs,
 	int vel_percent, double acc_time, int blend_percent, bool fine_goal, int precision)
 {
 	auto angs_deg = degs(angs);
-	int acct_ms = int(1000.0 * acc_time);
+	int acct_ms = std::lround(1000.0 * acc_time);
 	std::stringstream ss;
 	ss << std::fixed << std::setprecision(precision);
 	ss << "PTP(\"JPP\",";
@@ -68,7 +68,7 @@ std::string TmCommand::set_tool_pose_PTP(const std::vector<double> &pose,
 	int vel_percent, double acc_time, int blend_percent, bool fine_goal, int precision)
 {
 	auto pose_mmdeg = mmdeg_pose(pose);
-	int acct_ms = int(1000.0 * acc_time);
+	int acct_ms = std::lround(1000.0 * acc_time);
 	std::stringstream ss;
 	ss << std::fixed << std::setprecision(precision);
 	ss << "PTP(\"CPP\",";
@@ -109,8 +109,8 @@ std::string TmCommand::set_tool_pose_Line_rel(const std::vector<double> &pose,
 	double vel, double acc_time, int blend_percent, bool fine_goal, int precision)
 {
 	auto pose_mmdeg = mmdeg_pose(pose);
-	int vel_mm = int(1000.0 * vel);
-	int acct_ms = int(1000.0 * acc_time);
+	int vel_mm = std::lround(1000.0 * vel);
+	int acct_ms = std::lround(1000.0 * acc_time);
 	std::stringstream ss;
 	ss << std::fixed << std::setprecision(precision);
 	std::string frame = tool_frame ? "T" : "C";
@@ -175,8 +175,8 @@ std::string TmCommand::set_vel_mode_start(VelMode mode, double timeout_zero_vel,
 	}
 	else {
 		return "ContinueVLine(" +
-			std::to_string((int)(1000.0 * timeout_zero_vel)) + ", " +
-			std::to_string((int)(1000.0 * timeout_stop)) + ")";
+			std::to_string(std::lround(1000.0 * timeout_zero_vel)) + ", " +
+			std::to_string(std::lround(1000.0 * timeout_stop)) + ")";
 	}
 }
 

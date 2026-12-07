@@ -57,6 +57,7 @@ public:
 	void set_this_max_tcp_speed(double max_spd) { _max_tcp_speed = max_spd; }
 	void set_this_max_payload(double payload) { _max_payload = payload; }
 	void set_is_model_s(bool is_model_s) { _is_model_s = is_model_s; }
+	bool is_model_s() const { return _is_model_s; }
 	////////////////////////////////
 	// SVR Robot Function (write_XXX)
 	////////////////////////////////
