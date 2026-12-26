@@ -19,7 +19,6 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(OpenCV REQUIRED)
@@ -37,13 +36,12 @@ if(BUILD_TESTING)
 endif()
 
 add_executable(sub_img src/sub_img.cpp)
-ament_target_dependencies(sub_img
-  "rclcpp"
-  "rclcpp_components"
-  "sensor_msgs"
-  "std_msgs"
-  "OpenCV"
-  "ament_index_cpp"
+target_link_libraries(sub_img
+  rclcpp::rclcpp
+  sensor_msgs::sensor_msgs
+  std_msgs::std_msgs
+  ${OpenCV_LIBS}
+  ament_index_cpp::ament_index_cpp
 )
 
 install(TARGETS

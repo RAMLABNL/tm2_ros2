@@ -5,7 +5,7 @@
 #include <vector>
 #include "opencv2/highgui/highgui.hpp"
 #include "opencv2/imgproc/imgproc.hpp"
-#include "ament_index_cpp/get_package_share_directory.hpp"
+#include "ament_index_cpp/get_package_share_path.hpp"
 
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
@@ -15,7 +15,7 @@ class SubImg : public rclcpp::Node {
     cv::Mat image;
     rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr imageSubscription;
     const std::string packageName = "image_sub";
-    const std::string imageFileRelative = "/image/techman_robot.jpg";
+    const std::string imageFileRelative = "image/techman_robot.jpg";
     bool isShowPic;
     void get_new_image_callback(sensor_msgs::msg::Image::SharedPtr msg);
     void show_image();
@@ -74,8 +74,8 @@ void SubImg::show_image() {
 }
 
 SubImg::SubImg() : Node("test_image_sub") {
-  auto position = ament_index_cpp::get_package_share_directory(packageName);
-  std::string fullIniImagePath = position + imageFileRelative;
+  auto position = ament_index_cpp::get_package_share_path(packageName);
+  std::string fullIniImagePath = (position / imageFileRelative).string();
   this->image = cv::imread(fullIniImagePath);
   isShowPic = true;
   imageSubscription = this->create_subscription<sensor_msgs::msg::Image>(

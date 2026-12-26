@@ -89,16 +89,6 @@ if (moveit2_lib_auto_judge)
       src/tm_ethernet_slave_connect.cpp
       src/tm_ros2_movit_sct.cpp
     )
-    ament_target_dependencies(tm_driver
-      rclcpp
-      std_msgs
-      sensor_msgs
-      tm_msgs
-      tf2_geometry_msgs
-      trajectory_msgs
-      control_msgs
-      rclcpp_action
-    )
   else()
     add_library(tm_driver
       src/tm_ros2_composition.cpp
@@ -115,13 +105,6 @@ if (moveit2_lib_auto_judge)
       src/tm_driver_utilities.cpp
       src/tm_listen_node_connect.cpp
       src/tm_ethernet_slave_connect.cpp
-    )
-    ament_target_dependencies(tm_driver
-      rclcpp
-      std_msgs
-      sensor_msgs
-      tm_msgs
-      tf2_geometry_msgs
     )
   endif (moveit_ros_planning_interface_FOUND)
 else()
@@ -141,15 +124,17 @@ else()
     src/tm_listen_node_connect.cpp
     src/tm_ethernet_slave_connect.cpp
   )
-  ament_target_dependencies(tm_driver
-    rclcpp
-    std_msgs
-    sensor_msgs
-    tm_msgs
-    tf2_geometry_msgs
-  )
 endif()
 
+target_link_libraries(tm_driver PUBLIC
+  rclcpp::rclcpp std_msgs::std_msgs sensor_msgs::sensor_msgs
+  tm_msgs::tm_msgs tf2_geometry_msgs::tf2_geometry_msgs)
+ament_export_dependencies(rclcpp std_msgs sensor_msgs tm_msgs tf2_geometry_msgs)
+if(moveit2_lib_auto_judge AND moveit_ros_planning_interface_FOUND)
+  target_link_libraries(tm_driver PUBLIC
+    trajectory_msgs::trajectory_msgs control_msgs::control_msgs rclcpp_action::rclcpp_action)
+  ament_export_dependencies(trajectory_msgs control_msgs rclcpp_action)
+endif()
 ament_export_targets(export_tm_driver HAS_LIBRARY_TARGET)
 
 install(DIRECTORY include/
